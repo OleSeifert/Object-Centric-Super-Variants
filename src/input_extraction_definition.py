@@ -1,4 +1,4 @@
-import src.Super_Variant_Definition as SVD
+import src.super_variant_definition as SVD
 
 
 class VariantLane:

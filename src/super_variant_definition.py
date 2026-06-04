@@ -1,4 +1,4 @@
-import src.Input_Extraction_Definition as IED
+import src.input_extraction_definition as IED
 
 
 class SummarizedVariant:

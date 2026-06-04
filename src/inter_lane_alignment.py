@@ -1,5 +1,5 @@
-import src.Input_Extraction_Definition as IED
-import src.Super_Variant_Definition as SVD
+import src.input_extraction_definition as IED
+import src.super_variant_definition as SVD
 
 ALIGN = True
 

@@ -1,5 +1,5 @@
-import src.Input_Extraction_Definition as IED
-import src.Intra_Variant_Summarization as IAVS
+import src.input_extraction_definition as IED
+import src.intra_variant_summarization as IAVS
 
 
 def complete_intra_variant_summarization(process, print_results=False):

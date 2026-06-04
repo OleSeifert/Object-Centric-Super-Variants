@@ -1,6 +1,6 @@
 import matplotlib.pyplot as plt
 
-import src.Super_Variant_Visualization as SVV
+import src.super_variant_visualization as SVV
 
 MODE = SVV.Mode.LANE_FREQUENCY
 TOOLTIPS = True

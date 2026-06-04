@@ -1,7 +1,7 @@
-import src.Inter_Lane_Alignment as ILA
-import src.Inter_Lane_Summarization as ILS
-import src.Super_Variant_Definition as SVD
-import src.Super_Variant_Visualization as SVV
+import src.inter_lane_alignment as ILA
+import src.inter_lane_summarization as ILS
+import src.super_variant_definition as SVD
+import src.super_variant_visualization as SVV
 
 
 def __get_candidates(lanes, interactions):

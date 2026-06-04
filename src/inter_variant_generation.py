@@ -2,8 +2,8 @@ import copy
 import math
 from enum import Enum
 
-import src.Inter_Variant_Summarization as IVS
-import src.Super_Variant_Visualization as SVV
+import src.inter_variant_summarization as IVS
+import src.super_variant_visualization as SVV
 
 
 class Distribution(Enum):

@@ -3,8 +3,8 @@ from enum import Enum
 import matplotlib.patches as patches
 import matplotlib.pyplot as plt
 
-import src.Input_Extraction_Definition as IED
-import src.Super_Variant_Definition as SVD
+import src.input_extraction_definition as IED
+import src.super_variant_definition as SVD
 
 DEFAULT_CHEVRON_LENGTH = 30.0
 DEFAULT_CHEVRON_HEIGHT = 10.0

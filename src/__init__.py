@@ -4,15 +4,15 @@ from ocpa.objects.log.exporter.ocel import factory as ocel_export_factory
 from ocpa.objects.log.importer.ocel import factory as ocel_import_factory
 from ocpa.visualization.log.variants import factory as variants_visualization_factory
 
-import src.Input_Extraction_Definition as IED
-import src.Inter_Variant_Generation as IEVG
-import src.Inter_Variant_Summarization as IEVS
-import src.Intra_Variant_Generation as IAVG
-import src.Intra_Variant_Summarization as IAVS
-import src.Summarization_Selection as SS
-import src.Super_Variant_Definition as SVD
-import src.Super_Variant_Hierarchy as SVH
-import src.Super_Variant_Visualization as SVV
+import src.input_extraction_definition as IED
+import src.inter_variant_generation as IEVG
+import src.inter_variant_summarization as IEVS
+import src.intra_variant_generation as IAVG
+import src.intra_variant_summarization as IAVS
+import src.summarization_selection as SS
+import src.super_variant_definition as SVD
+import src.super_variant_hierarchy as SVH
+import src.super_variant_visualization as SVV
 
 MODE = 8
 
