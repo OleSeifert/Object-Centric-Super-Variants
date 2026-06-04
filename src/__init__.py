@@ -16,7 +16,7 @@ import src.super_variant_visualization as SVV
 
 MODE = 8
 
-filename = "EventLogs/BPI2017-Top10.jsonocel"
+filename = "data/BPI2017-Top10.jsonocel"
 parameters = {"execution_extraction": "leading_type", "leading_type": "application"}
 ocel = ocel_import_factory.apply(file_path=filename, parameters=parameters)
 
@@ -27,7 +27,7 @@ summarizations = SS.intra_variant_summarization_selection(
     all_summarizations, per_variant_dict, per_encoding_dict
 )
 
-# filename = "EventLogs/order_process.jsonocel"
+# filename = "data/order_process.jsonocel"
 # ocel = ocel_import_factory.apply(file_path = filename)
 
 # variant_layouting = variants_visualization_factory.apply(ocel)
