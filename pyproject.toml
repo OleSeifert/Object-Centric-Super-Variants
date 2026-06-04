@@ -1,0 +1,17 @@
+[project]
+name = "object-centric-super-variants"
+version = "0.1.0"
+description = "Extension of the approach in the paper Super Variants introducing heuristics."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "gurobipy>=13.0.2",
+    "matplotlib>=3.10.9",
+    "ocpa>=1.3.4",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.15.15",
+    "ty>=0.0.43",
+]
