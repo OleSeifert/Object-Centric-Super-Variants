@@ -1,0 +1,7 @@
+[project]
+name = "object-centric-super-variants"
+version = "0.1.0"
+description = "Extension of the approach in the paper Super Variants introducing heuristics."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
