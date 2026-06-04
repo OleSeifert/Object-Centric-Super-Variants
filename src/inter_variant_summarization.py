@@ -2,6 +2,7 @@ import src.input_extraction_definition as IED
 import src.inter_lane_alignment as ILA
 import src.inter_lane_summarization as ILS
 import src.super_variant_definition as SVD
+from src.super_variant_definition import CommonConstruct
 
 MINIMUM = True
 
@@ -948,3 +949,37 @@ def __levenshtein_distance_realizations(lane1, lane2):
             __levenshtein_distance_realizations(lane1, lane2[1:]),
             __levenshtein_distance_realizations(lane1[1:], lane2),
         )
+
+def __levenshtein_distance_realizations_dp(lane1: list[CommonConstruct], lane2: list[CommonConstruct]) -> int:
+    """
+    Computes the Levenshtein distance between two realizations of Super Lanes.
+
+    It uses dynamic programming to increase the computation speed.
+
+    Args:
+        lane1: The elements of the first realization, contains only CommonConstructs.
+        lane2: The elements of the second realization, contains only CommonConstructs.
+
+    Returns:
+        The number of edits needed to convert one realization into the other.
+    """
+
+    m = len(lane1)
+    n = len(lane2)
+
+    # dp[i][j] is the edit distance between lane1[:i] and lane2[:j]
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+
+    for i in range(m + 1):
+        dp[i][0] = i
+    for j in range(n + 1):
+        dp[0][j] = j
+
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+            if (type(lane1[i - 1]) == type(lane2[j - 1])) and lane1[i - 1].activity == lane2[j - 1].activity:
+                dp[i][j] = dp[i - 1][j - 1]
+            else:
+                dp[i][j] = 1 + min(dp[i - 1][j - 1], dp[i][j - 1], dp[i - 1][j])
+
+    return dp[m][n]
