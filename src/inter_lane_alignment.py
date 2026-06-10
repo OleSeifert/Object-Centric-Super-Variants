@@ -244,6 +244,7 @@ def __re_align_lanes(lanes, mappings, print_result, intra=True):
             index = position.get_base_index()
             interacting_lanes = list(earliest_interaction_point[1].keys())
             exact_positions = list(earliest_interaction_point[1].values())
+            shifted_lanes = []
 
             for lane in relevant_lanes:
                 fixed_positions[lane.lane_id].append(

@@ -2,6 +2,7 @@ from typing import Optional, Any
 
 import src.super_variant_definition as SVD
 import src.input_extraction_definition as IED
+import src.config as config
 from src.input_extraction_definition import InteractionPoint
 from src.super_variant_definition import SuperLane
 
@@ -56,13 +57,19 @@ def __inter_lane_summarization(
     for i in range(len(base_lanes)):
         base_lanes_indexed.append((i, base_lanes[i], len(base_lanes[i].elements)))
 
+    lcs = (
+        __get_longest_common_subsequence_memo
+        if config.USE_MEMOIZATION
+        else __get_longest_common_subsequence
+    )
+
     if intra:
         longest_common_sequence, length, number_of_interactions = (
-            __get_longest_common_subsequence(base_lanes_indexed, intra, interactions[0])
+            lcs(base_lanes_indexed, intra, interactions[0])
         )
     else:
         longest_common_sequence, length, number_of_interactions = (
-            __get_longest_common_subsequence(base_lanes_indexed)
+            lcs(base_lanes_indexed)
         )
 
     last_positions = [0 for lane in base_lanes]

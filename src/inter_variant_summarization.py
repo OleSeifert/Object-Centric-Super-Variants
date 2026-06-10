@@ -2,6 +2,7 @@ import src.input_extraction_definition as IED
 import src.inter_lane_alignment as ILA
 import src.inter_lane_summarization as ILS
 import src.super_variant_definition as SVD
+import src.config as config
 from src.super_variant_definition import CommonConstruct
 
 MINIMUM = True
@@ -853,9 +854,14 @@ def levenshtein_distance(lane1, lane2):
         distances[(realization1.lane_id, "None")] = len(realization1.elements)
 
         for realization2 in shorter_realization_set:
-            distance = __levenshtein_distance_realizations(
-                realization1.elements, realization2.elements
-            )
+            if config.USE_MEMOIZATION:
+                distance = __levenshtein_distance_realizations_dp(
+                    realization1.elements, realization2.elements
+                )
+            else:
+                distance = __levenshtein_distance_realizations(
+                    realization1.elements, realization2.elements
+                )
             minimum = min(minimum, distance)
             distances[(realization1.lane_id, realization2.lane_id)] = distance
 

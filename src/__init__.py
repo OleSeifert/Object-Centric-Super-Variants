@@ -16,8 +16,8 @@ import src.super_variant_visualization as SVV
 
 MODE = 8
 
-filename = "data/BPI2017-Top10.jsonocel"
-parameters = {"execution_extraction": "leading_type", "leading_type": "application"}
+filename = "data/p2p.jsonocel"
+parameters = {"execution_extraction": "leading_type", "leading_type": "EBELN"}
 ocel = ocel_import_factory.apply(file_path=filename, parameters=parameters)
 
 all_summarizations, per_variant_dict, per_encoding_dict = (
