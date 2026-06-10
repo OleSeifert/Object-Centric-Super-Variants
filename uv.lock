@@ -703,6 +703,7 @@ dependencies = [
     { name = "gurobipy" },
     { name = "matplotlib" },
     { name = "ocpa" },
+    { name = "tqdm" },
 ]
 
 [package.dev-dependencies]
@@ -716,6 +717,7 @@ requires-dist = [
     { name = "gurobipy", specifier = ">=13.0.2" },
     { name = "matplotlib", specifier = ">=3.10.9" },
     { name = "ocpa", specifier = ">=1.3.4" },
+    { name = "tqdm", specifier = ">=4.67.3" },
 ]
 
 [package.metadata.requires-dev]
