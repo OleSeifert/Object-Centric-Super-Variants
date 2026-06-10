@@ -74,7 +74,7 @@ if(CURRENT_SETTING == Setting.ALL_SINGLE_INTRA):
         #writer.writerow(header)
         #writer.writerows(data)
 
-    with open('PerformanceResults/P2P_HittingSet.csv', 'w', encoding='UTF8', newline='') as f:
+    with open('../PerformanceResults/P2P_HittingSet.csv', 'w', encoding='UTF8', newline='') as f:
         writer = csv.writer(f)
         writer.writerow(['Total Time Hitting Set'])
         writer.writerows([str(time_after_hitting - time_before_hitting)])

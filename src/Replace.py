@@ -8,7 +8,7 @@ replace_text = "_pr_trigger"
   
 # Opening our text file in read only 
 # mode using the open() function 
-with open(r'ReplaceText.txt', 'r') as file: 
+with open(r'../ReplaceText.txt', 'r') as file:
   
     # Reading the content of the file 
     # using the read() function and storing 
@@ -21,7 +21,7 @@ with open(r'ReplaceText.txt', 'r') as file:
   
 # Opening our text file in write only 
 # mode to write the replaced content 
-with open(r'ReplaceText.txt', 'w') as file: 
+with open(r'../ReplaceText.txt', 'w') as file:
   
     # Writing the replaced data in our 
     # text file 
