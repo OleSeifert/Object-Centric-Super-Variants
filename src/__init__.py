@@ -75,7 +75,7 @@ SVV.visualize_super_variant(super_variant, mode=SVV.Mode.NO_FREQUENCY)
 '''
 
 
-filename = "../EventLogs/Presentation_Example.jsonocel"
+filename = "../data/Presentation_Example.jsonocel"
 ocel = ocel_import_factory.apply(file_path = filename)
 
 variant_layouting = variants_visualization_factory.apply(ocel)
