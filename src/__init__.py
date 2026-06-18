@@ -1,20 +1,12 @@
-from ocpa.objects.log.importer.csv import factory as ocel_import_factory
 from ocpa.objects.log.importer.ocel import factory as ocel_import_factory
 from ocpa.visualization.log.variants import factory as variants_visualization_factory
-from ocpa.algo.util.filtering.log import case_filtering
-from ocpa.objects.log.exporter.ocel import factory as ocel_export_factory
-from ocpa.algo.util.filtering.log import variant_filtering
 
-import super_variant_visualization as SVV
-import summarization_selection as SS
-import intra_variant_generation as IAVG
-import inter_variant_summarization as IEVS
-import intra_variant_summarization as IAVS
-import inter_variant_generation as IEVG
-import super_variant_hierarchy as SVH
-import super_variant_definition as SVD
-import super_variant_visualization as SVV
-import input_extraction_definition as IED
+from src.summarization import summarization_selection as SS, intra_variant_summarization as IAVS, \
+    inter_variant_summarization as IEVS
+from src.generation import inter_variant_generation as IEVG, intra_variant_generation as IAVG
+from src.visualization import super_variant_hierarchy as SVH, super_variant_visualization as SVV
+import src.visualization.super_variant_visualization as SVV
+from src.model import input_extraction_definition as IED, super_variant_definition as SVD
 
 MODE = 9
 

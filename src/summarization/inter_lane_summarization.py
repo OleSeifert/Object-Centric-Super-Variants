@@ -1,5 +1,5 @@
-import super_variant_definition as SVD
-import input_extraction_definition as IED
+from src.model import input_extraction_definition as IED, super_variant_definition as SVD
+
 
 def __inter_lane_summarization(lanes, interactions, print_results, current_lane = 0, offset = 0, intra = False, nested = False):
     '''
@@ -373,7 +373,6 @@ def __apply_patterns(interval_subprocesses, start_index, interactions, base_lane
     :return: An element summarizing the extracted subprocesses for each initial Super Lane, the length of the element, the mapping from original interaction points to their positions in the element
     :rtype: SummarizationElement, int, dict
     '''
-    import copy
     if sum([len(elements[1]) for elements in interval_subprocesses]) == 0:
         return [], 0, dict()
     

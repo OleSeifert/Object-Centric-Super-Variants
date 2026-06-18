@@ -1,13 +1,10 @@
 from ocpa.objects.log.importer.ocel import factory as ocel_import_factory
 from ocpa.visualization.log.variants import factory as variants_visualization_factory
-import input_extraction_definition as IED
-import intra_variant_generation as IAVG
-import summarization_selection as SS
-import super_variant_visualization as SVV
-import inter_variant_generation as IEVG
-import super_variant_hierarchy as SVH
-import inter_lane_alignment as ILA
-import super_variant_definition as SVD
+from src.model import input_extraction_definition as IED, super_variant_definition as SVD
+from src.summarization import summarization_selection as SS, inter_lane_alignment as ILA
+from src.generation import inter_variant_generation as IEVG, intra_variant_generation as IAVG
+from src.visualization import super_variant_hierarchy as SVH, super_variant_visualization as SVV
+
 
 def manual_alignment(super_variant,positions,interactions):
     for i in range(len(super_variant.lanes)):

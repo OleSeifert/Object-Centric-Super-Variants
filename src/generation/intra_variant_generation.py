@@ -1,7 +1,7 @@
-import input_extraction_definition as IED
-import intra_variant_summarization as IAVS
+from src.model import input_extraction_definition as IED
+from src.summarization import intra_variant_summarization as IAVS
 import time
-import super_variant_visualization as SVV
+
 
 def complete_intra_variant_summarization_from_process(process, print_results = False, get_time = False):
     '''

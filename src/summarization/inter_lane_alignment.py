@@ -1,5 +1,4 @@
-import super_variant_definition as SVD
-import input_extraction_definition as IED
+from src.model import input_extraction_definition as IED
 
 ALIGN = True
 REPEAT_ALIGNMENT = True
@@ -165,7 +164,6 @@ def __re_align_lanes(lanes, mappings, print_result, intra = True, repeat = REPEA
     '''
     # Initialize variables and return values
     import copy
-    import math
     #updated_mappings, aligned_lanes = create_duplicate_interactions(copy.deepcopy(mappings), copy.deepcopy(lanes))
     
     updated_mappings, aligned_lanes = copy.deepcopy(mappings), copy.deepcopy(lanes)

@@ -1,5 +1,4 @@
-import super_variant_visualization as SVV
-import matplotlib.pyplot as plt
+from src.visualization import super_variant_visualization as SVV
 import matplotlib.pyplot as plt
 
 MODE = SVV.Mode.LANE_FREQUENCY

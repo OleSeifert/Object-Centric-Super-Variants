@@ -1,5 +1,4 @@
-import inter_variant_summarization as IVS
-import super_variant_visualization as SVV
+from src.summarization import inter_variant_summarization as IVS
 from enum import Enum
 import copy 
 import math

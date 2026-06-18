@@ -1,7 +1,6 @@
-import super_variant_definition as SVD
-import inter_lane_summarization as ILS
-import inter_lane_alignment as ILA
-import input_extraction_definition as IED
+from src.summarization import inter_lane_summarization as ILS
+from src.summarization import inter_lane_alignment as ILA
+from src.model import input_extraction_definition as IED, super_variant_definition as SVD
 
 MINIMUM = True
 
