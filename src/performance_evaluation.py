@@ -72,13 +72,13 @@ if CURRENT_SETTING == Setting.ALL_SINGLE_INTRA:
     # Write results into files
     # header = ['Variant', 'Total Time', 'Number of Events', 'Number of Application', 'Number of Offer', 'Size of Maximal Merging Candidate', 'Number of Summarizations', 'Largest Interaction Point']
 
-    # with open('PerformanceResults/P2P_Intra_Statistics.csv', 'w', encoding='UTF8', newline='') as f:
+    # with open('performance_results/P2P_Intra_Statistics.csv', 'w', encoding='UTF8', newline='') as f:
     # writer = csv.writer(f)
     # writer.writerow(header)
     # writer.writerows(data)
 
     with open(
-        "../PerformanceResults/P2P_HittingSet.csv", "w", encoding="UTF8", newline=""
+            "../performance_results/P2P_HittingSet.csv", "w", encoding="UTF8", newline=""
     ) as f:
         writer = csv.writer(f)
         writer.writerow(["Total Time Hitting Set"])
@@ -425,7 +425,7 @@ elif CURRENT_SETTING == Setting.ALL_SINGLE_INTER:
     ]
 
     with open(
-        "PerformanceResults/P2P_Random_10_Inter_Statistics_Nested_E_5.csv",
+        "performance_results/P2P_Random_10_Inter_Statistics_Nested_E_5.csv",
         "w",
         encoding="UTF8",
         newline="",
@@ -435,7 +435,7 @@ elif CURRENT_SETTING == Setting.ALL_SINGLE_INTER:
         writer.writerows(data_nested)
 
     with open(
-        "PerformanceResults/P2P_Random_10_Inter_Statistics_NNested_E_5.csv",
+        "performance_results/P2P_Random_10_Inter_Statistics_NNested_E_5.csv",
         "w",
         encoding="UTF8",
         newline="",
@@ -521,7 +521,7 @@ else:
         ]
 
         with open(
-            "PerformanceResults/P2P_Random_" + str(size) + "_hierarchy_f.csv",
+            "performance_results/P2P_Random_" + str(size) + "_hierarchy_f.csv",
             "w",
             encoding="UTF8",
             newline="",
