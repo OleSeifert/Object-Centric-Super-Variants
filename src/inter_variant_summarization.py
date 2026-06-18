@@ -1,7 +1,7 @@
-import Super_Variant_Definition as SVD
-import Inter_Lane_Summarization as ILS
-import Inter_Lane_Alignment as ILA
-import Input_Extraction_Definition as IED
+import super_variant_definition as SVD
+import inter_lane_summarization as ILS
+import inter_lane_alignment as ILA
+import input_extraction_definition as IED
 
 MINIMUM = True
 

@@ -1,13 +1,13 @@
 from ocpa.objects.log.importer.ocel import factory as ocel_import_factory
 from ocpa.visualization.log.variants import factory as variants_visualization_factory
 
-import Intra_Variant_Generation as IAVG
-import Summarization_Selection as SS
-import Inter_Variant_Generation as IEVG
+import intra_variant_generation as IAVG
+import summarization_selection as SS
+import inter_variant_generation as IEVG
 
-import Inter_Variant_Summarization as IEVS
-import Intra_Variant_Summarization as IAVS
-import Input_Extraction_Definition as IED
+import inter_variant_summarization as IEVS
+import intra_variant_summarization as IAVS
+import input_extraction_definition as IED
 
 from enum import Enum
 import time

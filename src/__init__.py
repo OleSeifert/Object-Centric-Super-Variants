@@ -5,16 +5,16 @@ from ocpa.algo.util.filtering.log import case_filtering
 from ocpa.objects.log.exporter.ocel import factory as ocel_export_factory
 from ocpa.algo.util.filtering.log import variant_filtering
 
-import Super_Variant_Visualization as SVV
-import Summarization_Selection as SS
-import Intra_Variant_Generation as IAVG
-import Inter_Variant_Summarization as IEVS
-import Intra_Variant_Summarization as IAVS
-import Inter_Variant_Generation as IEVG
-import Super_Variant_Hierarchy as SVH
-import Super_Variant_Definition as SVD
-import Super_Variant_Visualization as SVV
-import Input_Extraction_Definition as IED
+import super_variant_visualization as SVV
+import summarization_selection as SS
+import intra_variant_generation as IAVG
+import inter_variant_summarization as IEVS
+import intra_variant_summarization as IAVS
+import inter_variant_generation as IEVG
+import super_variant_hierarchy as SVH
+import super_variant_definition as SVD
+import super_variant_visualization as SVV
+import input_extraction_definition as IED
 
 MODE = 9
 

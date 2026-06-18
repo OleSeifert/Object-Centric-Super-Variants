@@ -1,5 +1,5 @@
-import Inter_Variant_Summarization as IVS
-import Super_Variant_Visualization as SVV
+import inter_variant_summarization as IVS
+import super_variant_visualization as SVV
 from enum import Enum
 import copy 
 import math

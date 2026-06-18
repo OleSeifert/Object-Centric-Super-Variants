@@ -1,4 +1,4 @@
-import Input_Extraction_Definition as IED
+import input_extraction_definition as IED
 
 class SummarizedVariant:
     '''The data structure of the summarization of object-centric variants'''

@@ -1,4 +1,4 @@
-import Super_Variant_Visualization as SVV
+import super_variant_visualization as SVV
 import matplotlib.pyplot as plt
 import matplotlib.pyplot as plt
 

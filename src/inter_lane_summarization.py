@@ -1,5 +1,5 @@
-import Super_Variant_Definition as SVD
-import Input_Extraction_Definition as IED
+import super_variant_definition as SVD
+import input_extraction_definition as IED
 
 def __inter_lane_summarization(lanes, interactions, print_results, current_lane = 0, offset = 0, intra = False, nested = False):
     '''

@@ -1,6 +1,6 @@
-import Super_Variant_Definition as SVD
-import Inter_Lane_Summarization as ILS
-import Inter_Lane_Alignment as ILA
+import super_variant_definition as SVD
+import inter_lane_summarization as ILS
+import inter_lane_alignment as ILA
 
 def get_candidates(lanes, interactions):
     '''

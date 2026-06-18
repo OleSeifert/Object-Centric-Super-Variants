@@ -1,4 +1,4 @@
-import Super_Variant_Definition as SVD
+import super_variant_definition as SVD
 
 class VariantLane:
     '''The data structure of a lane of a variant correponding to the activity execution of an object instance'''

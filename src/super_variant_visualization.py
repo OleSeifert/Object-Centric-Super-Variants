@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
-import Super_Variant_Definition as SVD
-import Input_Extraction_Definition as IED
+import super_variant_definition as SVD
+import input_extraction_definition as IED
 from enum import Enum
 
 DEFAULT_CHEVRON_LENGTH = 30.
