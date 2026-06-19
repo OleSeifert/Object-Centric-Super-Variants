@@ -33,7 +33,7 @@ CURRENT_SETTING = Setting.ALL_SINGLE_INTRA
 # Experiment 1: Various Intra-Variant Summarizations
 if CURRENT_SETTING == Setting.ALL_SINGLE_INTRA:
     # Load data
-    filename = "EventLogs/P2P.jsonocel"
+    filename = "./data/P2P.jsonocel"
     ocel = ocel_import_factory.apply(file_path=filename)
     variant_layouting = variants_visualization_factory.apply(ocel)
 
@@ -78,11 +78,11 @@ if CURRENT_SETTING == Setting.ALL_SINGLE_INTRA:
     # writer.writerows(data)
 
     with open(
-            "../performance_results/P2P_HittingSet.csv", "w", encoding="UTF8", newline=""
+            "./performance_results/P2P_HittingSet.csv", "w", encoding="UTF8", newline=""
     ) as f:
         writer = csv.writer(f)
         writer.writerow(["Total Time Hitting Set"])
-        writer.writerows([str(time_after_hitting - time_before_hitting)])
+        writer.writerow([str(time_after_hitting - time_before_hitting)])
 
 # Experiment 2: Various Inter-Lane Summarizations
 elif CURRENT_SETTING == Setting.ALL_SINGLE_INTER:
@@ -90,7 +90,7 @@ elif CURRENT_SETTING == Setting.ALL_SINGLE_INTER:
     NUMBER_REPETITIONS = 10
 
     # Load data
-    filename = "EventLogs/P2P.jsonocel"
+    filename = "./data/P2P.jsonocel"
     ocel = ocel_import_factory.apply(file_path=filename)
 
     # Initial Super Variant Generati on and Selection
@@ -449,7 +449,7 @@ else:
     NUMBER_REPETITIONS = 5
 
     # Load data
-    filename = "EventLogs/P2P.jsonocel"
+    filename = "./data/P2P.jsonocel"
     ocel = ocel_import_factory.apply(file_path=filename)
 
     # Initial Super Variant Generation and Selection
