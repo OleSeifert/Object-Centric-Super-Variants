@@ -1,3 +1,4 @@
+from src.model.super_variant_definition import CommonConstruct
 from src.summarization import inter_lane_summarization as ILS
 from src.summarization import inter_lane_alignment as ILA
 from src.model import (
@@ -952,3 +953,38 @@ def __levenshtein_distance_realizations(lane1, lane2):
             __levenshtein_distance_realizations(lane1, lane2[1:]),
             __levenshtein_distance_realizations(lane1[1:], lane2),
         )
+
+def __levenshtein_distance_realizations_memo(lane1: list[CommonConstruct], lane2: list[CommonConstruct]) -> int:
+    """Computes the Levenshtein distance between two realizations of Super Lanes.
+
+    It uses memoization.
+
+    Args:
+        lane1: The elements of the first realization.
+        lane2: The elements of the second realization.
+
+    Returns:
+        The computed levenshtein distance (number of edits needed to convert one
+        realization into the other).
+    """
+
+    m = len(lane1)
+    n = len(lane2)
+
+    # dp_table[i][j] contains the edit distance between lane1[:i] and lane2[:j]
+    dp_table = [[0] * (n + 1) for _ in range(m + 1)]
+
+    for i in range(m + 1):
+        dp_table[i][0] = i
+    for j in range(n + 1):
+        dp_table[0][j] = j
+
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+            if (type(lane1[i - 1]) == type(lane2[j - 1])) and lane1[i - 1].activity == lane2[j - 1].activity:
+                # case: no edit necessary
+                dp_table[i][j] = dp_table[i - 1][j - 1]
+            else:
+                dp_table[i][j] = 1 + min(dp_table[i - 1][j], dp_table[i][j - 1], dp_table[i - 1][j - 1])
+
+    return dp_table[m][n]

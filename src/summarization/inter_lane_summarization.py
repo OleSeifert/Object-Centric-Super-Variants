@@ -1,7 +1,11 @@
+from typing import Optional, Any
+
 from src.model import (
     input_extraction_definition as IED,
     super_variant_definition as SVD,
 )
+from src.model.input_extraction_definition import InteractionPoint
+from src.model.super_variant_definition import SuperLane
 
 
 def __inter_lane_summarization(
@@ -996,3 +1000,125 @@ def __get_longest_common_subsequence(lanes, intra=False, interactions=None):
                     maximum_interaction = recursive_interactions
 
             return maximum_result, maximum_value, maximum_interaction
+
+
+def __get_longest_common_subsequence_memo(lanes: list[tuple[int, SuperLane, int]], intra: bool=False, interactions: Optional[list[InteractionPoint]] = None, memo: Optional[dict[tuple, Any]]= None) -> tuple[list, int, int]:
+    """Computes the Longest Common Subsequence among the activity sequences of a set of Super Lanes.
+
+    So that interaction points between multiple lanes have the same horizontal index.
+
+    Args:
+        lanes: It is a list of tuples, configured as follows:
+          - The first element is the lane index.
+          - The second element the super lane itself.
+          - The third is the cursor position in a lane.
+        intra: Whether or not the input lanes are from the same variant. Used to check for shared interacion points.
+        interactions: The interaction points of the variant for an Intra-Variant Summarization setting.
+        memo: A dictionary used for memoization.
+
+    Returns:
+        The Longest Common Subsequence and the corresponding positions in the
+        lanes, the length of the longest_common_subsequence, the number of
+        common interactions in the subsequence.
+    """
+
+    if memo is None:
+        memo = {}
+
+    # only memoize the cursor position, as the lane index and SuperLane object stay the same
+    state = tuple(lane[2] for lane in lanes)
+    if state in memo:
+        return memo[state]
+
+    # base case: any cursor reached 0
+    if any(lane[2] == 0 for lane in lanes):
+        result = ([], 0, 0)
+        memo[state] = result
+        return result
+
+    # check if all lane's last elements match
+    base_element = lanes[0][1].elements[lanes[0][2] - 1]
+    intra_valid = False
+
+    if all(
+            (type(lane[1].elements[lane[2] - 1]) == type(base_element)
+             and lane[1].elements[lane[2] - 1].activity == base_element.activity)
+            for lane in lanes
+    ):
+        intra_valid = True
+
+        if intra and type(base_element) == SVD.InteractionConstruct:
+            is_interacting, interaction_point = IED.is_interaction_point(
+                interactions, lanes[0][1].lane_id, base_element.position
+            )
+
+            all_lanes_contained = True
+
+            for lane in lanes:
+                if not lane[1].lane_id in interaction_point.interaction_lanes:
+                    all_lanes_contained = False
+                    break
+            intra_valid = all_lanes_contained
+
+    if intra_valid:
+        # case 1: all are matching => decrement cursor and append the common elem
+        recursive_result, recursive_value, recursive_interactions = (
+            __get_longest_common_subsequence_memo(
+                [(lane[0], lane[1], lane[2] - 1) for lane in lanes],
+                intra,
+                interactions,
+                memo,
+            )
+        )
+
+        indices = [
+            (lane[0], lane[1], lane[1].elements[lane[2] - 1].index)
+            for lane in lanes
+        ]
+
+        positions = [
+            (lane[0], lane[1], lane[1].elements[lane[2] - 1].position)
+            for lane in lanes
+        ]
+
+        if type(base_element) == SVD.InteractionConstruct:
+            recursive_interactions = recursive_interactions + 1
+
+        result = (
+            recursive_result + [(base_element.activity, indices, positions)],
+            recursive_value + 1,
+            recursive_interactions,
+        )
+
+    else:
+        # case 2: try all 2^N - 2 subsets of lanes to decrement
+        maximum_value = -1
+        maximum_result = []
+        maximum_interaction = -1
+
+        for i in range(1, pow(2, len(lanes)) - 1):
+            binary = list(bin(i)[2:].zfill(len(lanes)))
+            recursive_call_lanes = []
+
+            for j in range(len(lanes)):
+                if binary[j] == "1":
+                    recursive_call_lanes.append(
+                        (lanes[j][0], lanes[j][1], lanes[j][2] - 1)
+                    )
+                else:
+                    recursive_call_lanes.append(lanes[j])
+
+            recursive_result, recursive_value, recursive_interactions = (
+                __get_longest_common_subsequence_memo(recursive_call_lanes, intra, interactions, memo)
+            )
+
+            # take new res if value higher or same value but more interactions
+            if (recursive_value > maximum_value) or (recursive_value == maximum_value and recursive_interactions > maximum_interaction):
+                maximum_value = recursive_value
+                maximum_result = recursive_result
+                maximum_interaction = recursive_interactions
+
+        result = (maximum_result, maximum_value, maximum_interaction)
+
+    memo[state] = result
+    return result
