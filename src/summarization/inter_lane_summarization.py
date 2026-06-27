@@ -1,5 +1,6 @@
 from typing import Optional, Any
 
+from src.config import USE_MEMOIZED_LCS
 from src.model import (
     input_extraction_definition as IED,
     super_variant_definition as SVD,
@@ -58,13 +59,14 @@ def __inter_lane_summarization(
     for i in range(len(base_lanes)):
         base_lanes_indexed.append((i, base_lanes[i], len(base_lanes[i].elements)))
 
+    _lcs_func = __get_longest_common_subsequence_memo if USE_MEMOIZED_LCS else __get_longest_common_subsequence
     if intra:
         longest_common_sequence, length, number_of_interactions = (
-            __get_longest_common_subsequence(base_lanes_indexed, intra, interactions[0])
+            _lcs_func(base_lanes_indexed, intra, interactions[0])
         )
     else:
         longest_common_sequence, length, number_of_interactions = (
-            __get_longest_common_subsequence(base_lanes_indexed)
+            _lcs_func(base_lanes_indexed)
         )
 
     last_positions = [0 for lane in base_lanes]

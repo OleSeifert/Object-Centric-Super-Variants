@@ -1,3 +1,4 @@
+from src.config import USE_MEMOIZED_LEVENSHTEIN
 from src.model.super_variant_definition import CommonConstruct
 from src.summarization import inter_lane_summarization as ILS
 from src.summarization import inter_lane_alignment as ILA
@@ -857,7 +858,8 @@ def levenshtein_distance(lane1, lane2):
         distances[(realization1.lane_id, "None")] = len(realization1.elements)
 
         for realization2 in shorter_realization_set:
-            distance = __levenshtein_distance_realizations(
+            _lev_func = __levenshtein_distance_realizations_memo if USE_MEMOIZED_LEVENSHTEIN else __levenshtein_distance_realizations
+            distance = _lev_func(
                 realization1.elements, realization2.elements
             )
             minimum = min(minimum, distance)
