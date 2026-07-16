@@ -556,7 +556,7 @@ def __apply_patterns_nested(
 
                 if is_identical:
                     choices[j] = update_lane
-                    choices[j].cardinality = "n"
+                    choices[j].cardinality = choices[j].cardinality.widen_upper()
                     choices[j].frequency += base_lanes[elements[0]].frequency
                     # duplicate = True
                     break
@@ -568,7 +568,7 @@ def __apply_patterns_nested(
                         "Option " + str(current_choice),
                         base_lanes[0].object_type,
                         choice,
-                        "1",
+                        SVD.ObjectMultiplicity(1, 1),
                         base_lanes[elements[0]].frequency,
                         [],
                     )
@@ -808,7 +808,7 @@ def __apply_patterns(
 
                 if equal:
                     duplicate = True
-                    cardinality = "n"
+                    cardinality = choices[i][1].widen_upper()
                     frequencies[i] += 1
                     corresponding_lanes = choices[i][3]
                     corresponding_lanes.add(elements[0])
@@ -831,7 +831,9 @@ def __apply_patterns(
                         IED.BasePosition(current_index, horizontal_position),
                     )
                     end_index = max(end_index, horizontal_position)
-                choices.append(tuple((choice, "1", 1, set([elements[0]]))))
+                choices.append(
+                    tuple((choice, SVD.ObjectMultiplicity(1, 1), 1, set([elements[0]])))
+                )
                 for key in current_mappings.keys():
                     if not key in new_mapping:
                         new_mapping[key] = [

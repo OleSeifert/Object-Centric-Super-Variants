@@ -236,7 +236,7 @@ def new_super_lane(
     object_type = lane.object_type
     lane_name = lane.lane_name
     lane_id = lane.lane_id
-    cardinality = lane.cardinality
+    cardinality = lane.cardinality.copy()
     lane_frequency = lane.frequency
     realizations = lane.realizations
 
@@ -414,10 +414,7 @@ def join_super_lanes(
     lane_name = lane1.object_type + " i"
     lane_id = (lane1.lane_id, lane2.lane_id)
     frequency = lane1.frequency + lane2.frequency
-    if lane1.cardinality == lane2.cardinality:
-        cardinality = lane1.cardinality
-    else:
-        cardinality = "1..n"
+    cardinality = lane1.cardinality.union(lane2.cardinality)
 
     realizations = lane1.realizations + lane2.realizations
     for i in range(len(realizations)):

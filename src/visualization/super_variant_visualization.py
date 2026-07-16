@@ -1,3 +1,4 @@
+import os
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 from src.model import (
@@ -5,6 +6,28 @@ from src.model import (
     super_variant_definition as SVD,
 )
 from enum import Enum
+
+
+def maximize_window(manager):
+    """Maximize the figure window across GUI backends.
+
+    The original implementation called ``manager.window.showMaximized()``, which
+    only exists on the Qt backends. This falls back to the Tk and generic
+    matplotlib mechanisms so the interactive view also works with the native
+    macOS (``macosx``) and ``TkAgg`` backends. Any failure is ignored so a
+    non-maximized window is still shown.
+    """
+    for attempt in (
+        lambda: manager.window.showMaximized(),       # Qt5Agg / QtAgg
+        lambda: manager.window.state("zoomed"),        # TkAgg (Windows/Linux)
+        lambda: manager.window.wm_attributes("-zoomed", True),  # TkAgg (X11)
+        lambda: manager.full_screen_toggle(),          # generic fallback
+    ):
+        try:
+            attempt()
+            return
+        except Exception:
+            continue
 
 DEFAULT_CHEVRON_LENGTH = 30.0
 DEFAULT_CHEVRON_HEIGHT = 10
@@ -38,13 +61,13 @@ def visualize_super_variant(
         return
 
     else:
-        fig, ax = plt.subplots()
+        fig, ax = plt.subplots(figsize=(20, 10))
         DEFAULT_CHEVRON_HEIGHT = 6 * (super_variant.get_depth())
         ax, width, height = arrange_super_variant(
             super_variant, ax, 0, 0, suppression_char, mode, 9, 9, 13
         )
         ax.set_aspect("equal")
-        ax.set_xlim(-20, width + 2)
+        ax.set_xlim(-30, width + 2)
         ax.set_ylim(-2, height + 2)
         plt.axis("off")
 
@@ -92,11 +115,18 @@ def visualize_super_variant(
             fig.canvas.mpl_connect("motion_notify_event", hover_tooltip)
 
         manager = plt.get_current_fig_manager()
-        manager.window.showMaximized()
-        plt.show()
+        maximize_window(manager)
+
+        # Save before show() so the SVG is written regardless of how the
+        # interactive window is closed (some backends dispose the canvas on close).
+        os.makedirs("visualizations/SingleSuperVariants", exist_ok=True)
         fig.savefig(
-            "SingleSuperVariants/SuperVariant_" + str(super_variant.id) + ".svg"
+            "visualizations/SingleSuperVariants/SuperVariant_"
+            + str(super_variant.id)
+            + ".svg",
+            bbox_inches="tight",
         )
+        plt.show()
 
 
 def is_inside(circle_xy, rad, xy):
@@ -133,17 +163,17 @@ def visualize_variant(variant, id, mode=Mode.NO_FREQUENCY):
 
     else:
         super_variant = variant.to_super_variant(id)
-        fig, ax = plt.subplots()
+        fig, ax = plt.subplots(figsize=(20, 10))
         ax, width, height = arrange_super_variant(
             super_variant, ax, 0, 0, "*", mode, 9, 9, 30
         )
         ax.set_aspect("equal")
-        ax.set_xlim(-20, width + 2)
+        ax.set_xlim(-30, width + 2)
         ax.set_ylim(-2, height + 2)
         plt.axis("off")
 
         manager = plt.get_current_fig_manager()
-        manager.window.showMaximized()
+        maximize_window(manager)
         plt.show()
 
 
@@ -233,19 +263,17 @@ def arrange_super_variant(
     for i in range(len(super_variant.lanes)):
         lane_id = super_variant.lanes[i].lane_id
         color = lane_properties[lane_id]["Color"]
-        if super_variant.lanes[i].cardinality != "1":
-            cardinality = suppression_char
-        else:
-            cardinality = super_variant.lanes[i].cardinality
+        cardinality = str(super_variant.lanes[i].cardinality)
 
         ax.text(
-            -20 + horizontal_start_position,
+            -17 + horizontal_start_position,
             current_vertical_position * DEFAULT_CHEVRON_HEIGHT
             + 0.5 * lane_properties[lane_id]["Height"] * DEFAULT_CHEVRON_HEIGHT
             - 0.3,
             cardinality,
             zorder=10,
             fontsize=fontsize_title,
+            horizontalalignment="right",
         )
         split_label = super_variant.lanes[i].lane_name.split(" ")
         if len(split_label[0]) > 8 and len(split_label) > 1:

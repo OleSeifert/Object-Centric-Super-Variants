@@ -75,9 +75,19 @@ class VariantLane:
             self.lane_name,
             self.object_type,
             elements,
-            "1",
+            SVD.ObjectMultiplicity(1, 1),
             1,
-            [SVD.SuperLane(0, "realization 0", self.object_type, elements, "1", 1, [])],
+            [
+                SVD.SuperLane(
+                    0,
+                    "realization 0",
+                    self.object_type,
+                    elements,
+                    SVD.ObjectMultiplicity(1, 1),
+                    1,
+                    [],
+                )
+            ],
         )
         return super_lane
 

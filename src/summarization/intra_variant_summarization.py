@@ -71,9 +71,7 @@ def __branch_on_candidates(
         object_type = partition[0].object_type
         lane_name = partition[0].object_type + " i"
         lane_id = tuple([lane.lane_id for lane in partition])
-        cardinality = "1"
-        if len(partition) > 1:
-            cardinality = "n"
+        cardinality = SVD.ObjectMultiplicity.exact(len(partition))
         elements, new_intermediate_mappings = ILS.__inter_lane_summarization(
             [lane.to_super_lane(variant.interaction_points) for lane in partition],
             [variant.interaction_points for lane in partition],

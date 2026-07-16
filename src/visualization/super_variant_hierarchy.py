@@ -82,7 +82,7 @@ def visualize_super_variant_layer(super_variants, current_layer, current_start_i
                 int((13 * 9 / length)),
             )
 
-            ax[i].set_xlim(-15, width + 2)
+            ax[i].set_xlim(-30, width + 2)
             ax[i].set_ylim(-2, height + 2)
 
             ax[i].set_aspect("equal")
@@ -125,7 +125,7 @@ def visualize_super_variant_layer(super_variants, current_layer, current_start_i
             visible_super_variants[0], ax, 0, 0, "*", mode, 9, 9, 13
         )
         ax.set_aspect("equal")
-        ax.set_xlim(-20, width + 2)
+        ax.set_xlim(-30, width + 2)
         ax.set_ylim(-2, height + 2)
         plt.axis("off")
 
@@ -228,7 +228,7 @@ def visualize_single_summarization_step(
     )
 
     ax1.set_aspect("equal")
-    ax1.set_xlim(-15, width1 + 2)
+    ax1.set_xlim(-30, width1 + 2)
     ax1.set_ylim(-2, height1 + 2)
     ax1.axis("off")
 
@@ -282,7 +282,7 @@ def visualize_single_summarization_step(
     )
 
     ax2.set_aspect("equal")
-    ax2.set_xlim(-15, width2 + 2)
+    ax2.set_xlim(-30, width2 + 2)
     ax2.set_ylim(-2, height2 + 2)
     ax2.axis("off")
 
@@ -335,7 +335,7 @@ def visualize_single_summarization_step(
     )
 
     ax3.set_aspect("equal")
-    ax3.set_xlim(-15, width3 + 2)
+    ax3.set_xlim(-30, width3 + 2)
     ax3.set_ylim(-2, height3 + 2)
     ax3.axis("off")
 

@@ -284,6 +284,53 @@ class SuperVariant(SummarizedVariant):
         return result_string + "Frequency: " + str(self.frequency)
 
 
+class ObjectMultiplicity:
+    """The explicit object multiplicity of a (Super) Lane, modelled as an interval
+    [lower, upper] of the number of object instantiations."""
+
+    lower = 1
+    upper = 1
+
+    def __init__(self, lower=1, upper=1):
+        self.lower = lower
+        self.upper = upper
+
+    @classmethod
+    def exact(cls, k):
+        """Exactly ``k`` coexisting instantiations, i.e. the interval [k, k].
+        Used in intra-variant summarization where the count is known."""
+        return cls(k, k)
+
+    def union(self, other):
+        """The inter-variant merge of two multiplicities: [min(l1, l2), max(u1, u2)]."""
+        return ObjectMultiplicity(
+            min(self.lower, other.lower), max(self.upper, other.upper)
+        )
+
+    def widen_upper(self, by=1):
+        """Increase the upper bound, used when identical structures are folded together."""
+        return ObjectMultiplicity(self.lower, self.upper + by)
+
+    def copy(self):
+        """A detached copy, so mutated lanes never alias a shared multiplicity object."""
+        return ObjectMultiplicity(self.lower, self.upper)
+
+    def __eq__(self, other):
+        return (
+            isinstance(other, ObjectMultiplicity)
+            and self.lower == other.lower
+            and self.upper == other.upper
+        )
+
+    def __hash__(self):
+        return hash((self.lower, self.upper))
+
+    def __str__(self):
+        if self.lower == self.upper:
+            return f"{self.lower}"
+        return f"{self.lower}..{self.upper}"
+
+
 class SuperLane:
     """The data structure of the summarization of lanes and Super Lanes"""
 
@@ -291,7 +338,7 @@ class SuperLane:
     object_type = ""
     lane_name = ""
     elements = []
-    cardinality = "0"
+    cardinality = ObjectMultiplicity(0, 0)
     frequency = 0
     realizations = []
 
@@ -686,7 +733,7 @@ class SuperLane:
             "normalization",
             self.object_type,
             elements,
-            self.cardinality,
+            self.cardinality.copy(),
             self.frequency,
             [],
         )
@@ -832,7 +879,7 @@ class SuperLane:
             self.lane_name,
             self.object_type,
             elements,
-            self.cardinality,
+            self.cardinality.copy(),
             self.frequency,
             [],
         ), positions_mappings
@@ -1026,7 +1073,7 @@ class SuperLane:
                     "realization " + str(i),
                     self.object_type,
                     new_elements,
-                    self.cardinality,
+                    self.cardinality.copy(),
                     realization_frequency,
                     [],
                 )
@@ -1137,7 +1184,9 @@ class SuperLane:
 
                             if is_identical:
                                 self.elements[i].choices[0] = new_choice
-                                self.elements[i].choices[0].cardinality = "n"
+                                self.elements[i].choices[0].cardinality = self.elements[
+                                    i
+                                ].choices[0].cardinality.widen_upper()
                                 self.elements[i].choices[0].frequency += (
                                     elements[i].choices[0].frequency
                                 )
@@ -1394,7 +1443,7 @@ class SuperLane:
             self.lane_name,
             self.object_type,
             new_elements,
-            self.cardinality,
+            self.cardinality.copy(),
             self.frequency,
             [],
         )

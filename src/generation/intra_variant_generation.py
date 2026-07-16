@@ -163,7 +163,7 @@ def get_unique_summarizations_from_variants(process, variants, print_results=Fal
     all_unique_summarizations_set = []
     all_summarizations = []
 
-    for i in tqdm(range(10)):
+    for i in tqdm(range(len(variants))):
         print(" \n" + "Summarizing variant " + str(i) + " of the process...")
         extracted_variant = IED.extract_lanes(
             variant_layouting[variants[i][0]], variants[i][1]
