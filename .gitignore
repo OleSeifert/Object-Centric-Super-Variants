@@ -154,14 +154,3 @@ data/BPIChallenge2017.csv
 data/BPI2017-Final.csv
 data/BPI2017.jsonocel
 ocpa/
-
-# Default ignored files
-/shelf/
-/workspace.xml
-# Editor-based HTTP Client requests
-/httpRequests/
-# Ignored default folder with query files
-/queries/
-# Datasource local storage ignored files
-/dataSources/
-/dataSources.local.xml
