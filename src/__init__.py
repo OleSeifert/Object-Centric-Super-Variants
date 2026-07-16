@@ -14,7 +14,6 @@ from src.visualization import (
     super_variant_hierarchy as SVH,
     super_variant_visualization as SVV,
 )
-import src.visualization.super_variant_visualization as SVV
 from src.model import (
     input_extraction_definition as IED,
     super_variant_definition as SVD,

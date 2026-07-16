@@ -839,7 +839,7 @@ def __apply_patterns(
                     tuple((choice, SVD.ObjectMultiplicity(1, 1), 1, set([elements[0]])))
                 )
                 for key in current_mappings.keys():
-                    if not key in new_mapping:
+                    if key not in new_mapping:
                         new_mapping[key] = [
                             IED.RecursiveLanePosition(
                                 current_lane,
@@ -947,7 +947,7 @@ def __get_longest_common_subsequence(lanes, intra=False, interactions=None):
                 )
                 all_lanes_contained = True
                 for lane in lanes:
-                    if not lane[1].lane_id in interaction_point.interaction_lanes:
+                    if lane[1].lane_id not in interaction_point.interaction_lanes:
                         all_lanes_contained = False
                         break
                 intra_valid = all_lanes_contained
@@ -1070,7 +1070,7 @@ def __get_longest_common_subsequence_memo(
             all_lanes_contained = True
 
             for lane in lanes:
-                if not lane[1].lane_id in interaction_point.interaction_lanes:
+                if lane[1].lane_id not in interaction_point.interaction_lanes:
                     all_lanes_contained = False
                     break
             intra_valid = all_lanes_contained

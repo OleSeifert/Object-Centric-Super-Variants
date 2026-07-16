@@ -162,7 +162,7 @@ def __combine_interactions(mappings):
             added_keys.append(interaction)
 
         else:
-            if not interaction in added_keys:
+            if interaction not in added_keys:
                 positions = dict()
 
                 for key in share_elements.keys():

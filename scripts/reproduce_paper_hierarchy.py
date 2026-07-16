@@ -28,7 +28,6 @@ import matplotlib.pyplot as plt
 
 from ocpa.objects.log.importer.ocel import factory as ocel_import_factory
 from src.model import super_variant_definition as SVD
-from src.model import input_extraction_definition as IED
 from src.generation import intra_variant_generation as IAVG
 from src.generation import inter_variant_generation as IEVG
 from src.summarization import summarization_selection as SS
