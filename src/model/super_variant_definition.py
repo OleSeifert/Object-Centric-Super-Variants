@@ -1184,9 +1184,11 @@ class SuperLane:
 
                             if is_identical:
                                 self.elements[i].choices[0] = new_choice
-                                self.elements[i].choices[0].cardinality = self.elements[
-                                    i
-                                ].choices[0].cardinality.widen_upper()
+                                self.elements[i].choices[0].cardinality = (
+                                    self.elements[i]
+                                    .choices[0]
+                                    .cardinality.widen_upper()
+                                )
                                 self.elements[i].choices[0].frequency += (
                                     elements[i].choices[0].frequency
                                 )

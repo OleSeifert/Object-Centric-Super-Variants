@@ -33,8 +33,7 @@ selected_summarizations = SS.intra_variant_summarization_selection(
 )
 
 super_variants = [
-    s for s in selected_summarizations
-    if len(s.get_lanes_of_type("offer")) < 8
+    s for s in selected_summarizations if len(s.get_lanes_of_type("offer")) < 8
 ]
 
 # Pre-draw all random samples so both runs use the exact same input
@@ -62,9 +61,9 @@ def run_hierarchy(label, use_memo):
     config.USE_MEMOIZED_LEVENSHTEIN = use_memo
 
     for size in SIZES:
-        print(f"\n{'='*50}")
+        print(f"\n{'=' * 50}")
         print(f"[{label}] Input size: {size}")
-        print(f"{'='*50}")
+        print(f"{'=' * 50}")
 
         data = []
         for iteration in range(NUMBER_REPETITIONS):
@@ -83,7 +82,9 @@ def run_hierarchy(label, use_memo):
                 )
 
                 for level in times.keys():
-                    print(f"  Iteration {iteration}, level {level}: {times[level][0]:.3f}s")
+                    print(
+                        f"  Iteration {iteration}, level {level}: {times[level][0]:.3f}s"
+                    )
                     data.append([level] + times[level])
 
             except Exception as e:

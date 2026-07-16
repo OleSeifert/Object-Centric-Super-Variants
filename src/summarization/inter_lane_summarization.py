@@ -59,14 +59,18 @@ def __inter_lane_summarization(
     for i in range(len(base_lanes)):
         base_lanes_indexed.append((i, base_lanes[i], len(base_lanes[i].elements)))
 
-    _lcs_func = __get_longest_common_subsequence_memo if USE_MEMOIZED_LCS else __get_longest_common_subsequence
+    _lcs_func = (
+        __get_longest_common_subsequence_memo
+        if USE_MEMOIZED_LCS
+        else __get_longest_common_subsequence
+    )
     if intra:
-        longest_common_sequence, length, number_of_interactions = (
-            _lcs_func(base_lanes_indexed, intra, interactions[0])
+        longest_common_sequence, length, number_of_interactions = _lcs_func(
+            base_lanes_indexed, intra, interactions[0]
         )
     else:
-        longest_common_sequence, length, number_of_interactions = (
-            _lcs_func(base_lanes_indexed)
+        longest_common_sequence, length, number_of_interactions = _lcs_func(
+            base_lanes_indexed
         )
 
     last_positions = [0 for lane in base_lanes]
@@ -1006,7 +1010,12 @@ def __get_longest_common_subsequence(lanes, intra=False, interactions=None):
             return maximum_result, maximum_value, maximum_interaction
 
 
-def __get_longest_common_subsequence_memo(lanes: list[tuple[int, SuperLane, int]], intra: bool=False, interactions: Optional[list[InteractionPoint]] = None, memo: Optional[dict[tuple, Any]]= None) -> tuple[list, int, int]:
+def __get_longest_common_subsequence_memo(
+    lanes: list[tuple[int, SuperLane, int]],
+    intra: bool = False,
+    interactions: Optional[list[InteractionPoint]] = None,
+    memo: Optional[dict[tuple, Any]] = None,
+) -> tuple[list, int, int]:
     """Computes the Longest Common Subsequence among the activity sequences of a set of Super Lanes.
 
     So that interaction points between multiple lanes have the same horizontal index.
@@ -1045,9 +1054,11 @@ def __get_longest_common_subsequence_memo(lanes: list[tuple[int, SuperLane, int]
     intra_valid = False
 
     if all(
-            (type(lane[1].elements[lane[2] - 1]) == type(base_element)
-             and lane[1].elements[lane[2] - 1].activity == base_element.activity)
-            for lane in lanes
+        (
+            type(lane[1].elements[lane[2] - 1]) == type(base_element)
+            and lane[1].elements[lane[2] - 1].activity == base_element.activity
+        )
+        for lane in lanes
     ):
         intra_valid = True
 
@@ -1076,13 +1087,11 @@ def __get_longest_common_subsequence_memo(lanes: list[tuple[int, SuperLane, int]
         )
 
         indices = [
-            (lane[0], lane[1], lane[1].elements[lane[2] - 1].index)
-            for lane in lanes
+            (lane[0], lane[1], lane[1].elements[lane[2] - 1].index) for lane in lanes
         ]
 
         positions = [
-            (lane[0], lane[1], lane[1].elements[lane[2] - 1].position)
-            for lane in lanes
+            (lane[0], lane[1], lane[1].elements[lane[2] - 1].position) for lane in lanes
         ]
 
         if type(base_element) == SVD.InteractionConstruct:
@@ -1113,11 +1122,16 @@ def __get_longest_common_subsequence_memo(lanes: list[tuple[int, SuperLane, int]
                     recursive_call_lanes.append(lanes[j])
 
             recursive_result, recursive_value, recursive_interactions = (
-                __get_longest_common_subsequence_memo(recursive_call_lanes, intra, interactions, memo)
+                __get_longest_common_subsequence_memo(
+                    recursive_call_lanes, intra, interactions, memo
+                )
             )
 
             # take new res if value higher or same value but more interactions
-            if (recursive_value > maximum_value) or (recursive_value == maximum_value and recursive_interactions > maximum_interaction):
+            if (recursive_value > maximum_value) or (
+                recursive_value == maximum_value
+                and recursive_interactions > maximum_interaction
+            ):
                 maximum_value = recursive_value
                 maximum_result = recursive_result
                 maximum_interaction = recursive_interactions

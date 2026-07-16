@@ -855,10 +855,12 @@ def levenshtein_distance(lane1, lane2):
         distances[(realization1.lane_id, "None")] = len(realization1.elements)
 
         for realization2 in shorter_realization_set:
-            _lev_func = __levenshtein_distance_realizations_memo if USE_MEMOIZED_LEVENSHTEIN else __levenshtein_distance_realizations
-            distance = _lev_func(
-                realization1.elements, realization2.elements
+            _lev_func = (
+                __levenshtein_distance_realizations_memo
+                if USE_MEMOIZED_LEVENSHTEIN
+                else __levenshtein_distance_realizations
             )
+            distance = _lev_func(realization1.elements, realization2.elements)
             minimum = min(minimum, distance)
             distances[(realization1.lane_id, realization2.lane_id)] = distance
 
@@ -953,7 +955,10 @@ def __levenshtein_distance_realizations(lane1, lane2):
             __levenshtein_distance_realizations(lane1[1:], lane2),
         )
 
-def __levenshtein_distance_realizations_memo(lane1: list[CommonConstruct], lane2: list[CommonConstruct]) -> int:
+
+def __levenshtein_distance_realizations_memo(
+    lane1: list[CommonConstruct], lane2: list[CommonConstruct]
+) -> int:
     """Computes the Levenshtein distance between two realizations of Super Lanes.
 
     It uses memoization.
@@ -980,10 +985,14 @@ def __levenshtein_distance_realizations_memo(lane1: list[CommonConstruct], lane2
 
     for i in range(1, m + 1):
         for j in range(1, n + 1):
-            if (type(lane1[i - 1]) == type(lane2[j - 1])) and lane1[i - 1].activity == lane2[j - 1].activity:
+            if (type(lane1[i - 1]) == type(lane2[j - 1])) and lane1[
+                i - 1
+            ].activity == lane2[j - 1].activity:
                 # case: no edit necessary
                 dp_table[i][j] = dp_table[i - 1][j - 1]
             else:
-                dp_table[i][j] = 1 + min(dp_table[i - 1][j], dp_table[i][j - 1], dp_table[i - 1][j - 1])
+                dp_table[i][j] = 1 + min(
+                    dp_table[i - 1][j], dp_table[i][j - 1], dp_table[i - 1][j - 1]
+                )
 
     return dp_table[m][n]

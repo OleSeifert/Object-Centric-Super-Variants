@@ -57,29 +57,92 @@ if CURRENT_SETTING == Setting.ALL_SINGLE_INTRA:
     for i in range(len(times)):
         print("Writing data for variant: " + str(i))
         number_events = len(variant_layouting[ocel.variants[i]][0])
-        number_application = len([value for value in list(variant_layouting[ocel.variants[i]][1].values()) if value[0] == 'application'])
-        number_offer = len([value for value in list(variant_layouting[ocel.variants[i]][1].values()) if value[0] == 'offer'])
+        number_application = len(
+            [
+                value
+                for value in list(variant_layouting[ocel.variants[i]][1].values())
+                if value[0] == "application"
+            ]
+        )
+        number_offer = len(
+            [
+                value
+                for value in list(variant_layouting[ocel.variants[i]][1].values())
+                if value[0] == "offer"
+            ]
+        )
         extracted_variant = IED.extract_lanes(variant_layouting[ocel.variants[i]], 0)
-        candidates = IAVS.get_candidates(extracted_variant.lanes, extracted_variant.interaction_points)
+        candidates = IAVS.get_candidates(
+            extracted_variant.lanes, extracted_variant.interaction_points
+        )
         maximal_merging_size = max(len(l) for l in candidates)
-        largest_interaction_point = max([len(interaction_point.interaction_lanes) for interaction_point in list(extracted_variant.interaction_points)])
-        if(largest_interaction_point <= 6):
-            extracted_summarizations = IAVS.within_variant_summarization(extracted_variant, False)
-            data.append([i, times[i], number_events, number_application, number_offer, maximal_merging_size, len(extracted_summarizations), largest_interaction_point])
+        largest_interaction_point = max(
+            [
+                len(interaction_point.interaction_lanes)
+                for interaction_point in list(extracted_variant.interaction_points)
+            ]
+        )
+        if largest_interaction_point <= 6:
+            extracted_summarizations = IAVS.within_variant_summarization(
+                extracted_variant, False
+            )
+            data.append(
+                [
+                    i,
+                    times[i],
+                    number_events,
+                    number_application,
+                    number_offer,
+                    maximal_merging_size,
+                    len(extracted_summarizations),
+                    largest_interaction_point,
+                ]
+            )
         else:
-            data.append([i, times[i], number_events, number_application, number_offer, maximal_merging_size, 0, largest_interaction_point])
+            data.append(
+                [
+                    i,
+                    times[i],
+                    number_events,
+                    number_application,
+                    number_offer,
+                    maximal_merging_size,
+                    0,
+                    largest_interaction_point,
+                ]
+            )
 
-    print("Total time for the Intra-Variant-Summarizations: " + str(time_after_intra - time_before_intra))
+    print(
+        "Total time for the Intra-Variant-Summarizations: "
+        + str(time_after_intra - time_before_intra)
+    )
 
-    header = ['Variant', 'Total Time', 'Number of Events', 'Number of Application', 'Number of Offer', 'Size of Maximal Merging Candidate', 'Number of Summarizations', 'Largest Interaction Point']
+    header = [
+        "Variant",
+        "Total Time",
+        "Number of Events",
+        "Number of Application",
+        "Number of Offer",
+        "Size of Maximal Merging Candidate",
+        "Number of Summarizations",
+        "Largest Interaction Point",
+    ]
 
-    with open('./performance_results/P2P_Intra_Statistics_memo.csv', 'w', encoding='UTF8', newline='') as f:
+    with open(
+        "./performance_results/P2P_Intra_Statistics_memo.csv",
+        "w",
+        encoding="UTF8",
+        newline="",
+    ) as f:
         writer = csv.writer(f)
         writer.writerow(header)
         writer.writerows(data)
 
     with open(
-            "./performance_results/P2P_HittingSet_memo.csv", "w", encoding="UTF8", newline=""
+        "./performance_results/P2P_HittingSet_memo.csv",
+        "w",
+        encoding="UTF8",
+        newline="",
     ) as f:
         writer = csv.writer(f)
         writer.writerow(["Total Time Hitting Set"])

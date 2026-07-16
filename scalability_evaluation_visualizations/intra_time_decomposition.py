@@ -33,9 +33,15 @@ if __name__ == "__main__":
 
     print("Intra-Variant Summarization Time Decomposition")
     print("=" * 55)
-    print(f"  Generation (summarization):  {generation_time:8.3f} s  ({generation_time / total * 100:5.1f}%)")
-    print(f"  Matching (hitting set):      {matching_time:8.3f} s  ({matching_time / total * 100:5.1f}%)")
+    print(
+        f"  Generation (summarization):  {generation_time:8.3f} s  ({generation_time / total * 100:5.1f}%)"
+    )
+    print(
+        f"  Matching (hitting set):      {matching_time:8.3f} s  ({matching_time / total * 100:5.1f}%)"
+    )
     print("-" * 55)
     print(f"  Total:                       {total:8.3f} s  (100.0%)")
     print()
-    print(f"  Variants processed: {n_valid} of {n_valid + n_skipped} ({n_skipped} skipped)")
+    print(
+        f"  Variants processed: {n_valid} of {n_valid + n_skipped} ({n_skipped} skipped)"
+    )

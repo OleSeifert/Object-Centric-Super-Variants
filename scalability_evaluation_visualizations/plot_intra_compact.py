@@ -47,7 +47,7 @@ def confidence_ellipse(x, y, ax, n_std=1.8, **kwargs):
 # ── Figure setup ────────────────────────────────────────────────────────────
 fig, ax = plt.subplots(figsize=(4.5, 3.2))
 
-palette      = {1: "#4878A8", 2: "#E8913A", 4: "#5FAD56"}
+palette = {1: "#4878A8", 2: "#E8913A", 4: "#5FAD56"}
 palette_fill = {1: "#4878A820", 2: "#E8913A20", 4: "#5FAD5620"}
 labels = {1: "1 summarization", 2: "2 summarizations", 4: "4 summarizations"}
 
@@ -60,7 +60,9 @@ for s in [1, 2, 4]:
     ex = events[mask] + jitter
     ey = times[mask]
     confidence_ellipse(
-        ex, ey, ax,
+        ex,
+        ey,
+        ax,
         n_std=2.0,
         facecolor=palette_fill[s],
         edgecolor=palette[s],

@@ -17,10 +17,12 @@ Run from the project root (headless):
 Environment:
     NESTED=1   set IEVG.NESTED_STRUCTURES = True (case_study MODE 3); default False
 """
+
 import os
 import sys
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
@@ -36,7 +38,9 @@ from src.visualization import super_variant_visualization as SVV
 
 def manual_alignment(super_variant, positions, interactions):
     for i in range(len(super_variant.lanes)):
-        super_variant.lanes[i] = manual_alignment_l(super_variant.lanes[i], positions[i])
+        super_variant.lanes[i] = manual_alignment_l(
+            super_variant.lanes[i], positions[i]
+        )
     for k in range(len(super_variant.interaction_points)):
         super_variant.interaction_points[k].index_in_lanes = interactions[k][0]
         for t in range(len(super_variant.interaction_points[k].exact_positions)):
@@ -60,6 +64,7 @@ def manual_alignment_l(lane, positions):
             for h in range(len(el.choices)):
                 el.choices[h] = manual_alignment_l(el.choices[h], positions[j][2][h])
     return lane
+
 
 TARGET = tuple(sorted(int(a) for a in sys.argv[1:])) or (0, 2, 3, 9)
 IEVG.NESTED_STRUCTURES = os.environ.get("NESTED", "0") == "1"
@@ -109,8 +114,10 @@ def print_choices(sv):
                     [getattr(e, "activity", type(e).__name__) for e in o.elements]
                     for o in el.choices
                 ]
-                print(f"    lane '{lane.object_type}' (card={lane.cardinality}): "
-                      f"{len(el.choices)} options -> {opts}")
+                print(
+                    f"    lane '{lane.object_type}' (card={lane.cardinality}): "
+                    f"{len(el.choices)} options -> {opts}"
+                )
 
 
 def render(sv):
@@ -137,7 +144,7 @@ if TARGET in nodes:
     for i, lane in enumerate(sv.lanes):
         elements_desc = []
         for j, el in enumerate(lane.elements):
-            if hasattr(el, 'activity'):
+            if hasattr(el, "activity"):
                 elements_desc.append(f"[{j}] '{el.activity}'")
             else:
                 elements_desc.append(f"[{j}] Choice({len(el.choices)} branches)")
@@ -146,8 +153,10 @@ if TARGET in nodes:
     for k, ip in enumerate(sv.interaction_points):
         lanes_info = ip.interaction_lanes
         pos_info = [p.get_base_index() for p in ip.exact_positions]
-        print(f"IP[{k}] '{ip.activity_name}' lanes={lanes_info} "
-              f"exact_positions={pos_info} index_in_lanes={ip.index_in_lanes}")
+        print(
+            f"IP[{k}] '{ip.activity_name}' lanes={lanes_info} "
+            f"exact_positions={pos_info} index_in_lanes={ip.index_in_lanes}"
+        )
 
     print(f"\nFOUND target {TARGET}. Choice structure:")
     print_choices(sv)
@@ -157,25 +166,25 @@ if TARGET in nodes:
         # Lane order: 0=goods_receipt, 1=invoice_receipt, 2=material,
         #             3=payment, 4=purchase_order, 5=purchase_req, 6=quotation
         positions = [
-            [5, 6, 7, 8],               # goods receipt: 4 commons
-            [6, 7, 8],                   # invoice receipt: 3 commons
-            [0, [1, 1, [[1], [1]]]],        # material: 1 common + 1 choice(Delegate/Approve)
-            [8],                           # payment: 1 common
-            [3, 4, 5, 8],                 # purchase_order: 4 commons
-            [0, [1, 1, [[1], [1]]], 2],     # purchase_req: 1 common + 1 choice + 1 common
-            [2, 3, 4],                      # quotation: 3 commons
+            [5, 6, 7, 8],  # goods receipt: 4 commons
+            [6, 7, 8],  # invoice receipt: 3 commons
+            [0, [1, 1, [[1], [1]]]],  # material: 1 common + 1 choice(Delegate/Approve)
+            [8],  # payment: 1 common
+            [3, 4, 5, 8],  # purchase_order: 4 commons
+            [0, [1, 1, [[1], [1]]], 2],  # purchase_req: 1 common + 1 choice + 1 common
+            [2, 3, 4],  # quotation: 3 commons
         ]
         interactions = [
-            [0, 0],                # Create Purchase Requisition (purchase_req, material)
-            [6, 6],              # Create Invoice Receipt (invoice_receipt, goods_receipt)
-            [2, 2],                # Create Request for Quotation (quotation, purchase_req)
-            [3, 3],                # Create Purchase Order (quotation, purchase_order)
-            [1, 1],                # Delegate Purchase Req Approval (purchase_req, material)
-            [1, 1],                # Approve Purchase Req (purchase_req, material)
-            [7, 7],              # Perform Two-Way Match (invoice_receipt, goods_receipt)
-            [5, 5],               # Create Goods Receipt (purchase_order@10, goods_receipt@8)
-            [4, 4],                # Approve Purchase Order (quotation, purchase_order)
-            [8, 8, 8, 8],      # Execute Payment (purchase_order, payment, invoice, goods)
+            [0, 0],  # Create Purchase Requisition (purchase_req, material)
+            [6, 6],  # Create Invoice Receipt (invoice_receipt, goods_receipt)
+            [2, 2],  # Create Request for Quotation (quotation, purchase_req)
+            [3, 3],  # Create Purchase Order (quotation, purchase_order)
+            [1, 1],  # Delegate Purchase Req Approval (purchase_req, material)
+            [1, 1],  # Approve Purchase Req (purchase_req, material)
+            [7, 7],  # Perform Two-Way Match (invoice_receipt, goods_receipt)
+            [5, 5],  # Create Goods Receipt (purchase_order@10, goods_receipt@8)
+            [4, 4],  # Approve Purchase Order (quotation, purchase_order)
+            [8, 8, 8, 8],  # Execute Payment (purchase_order, payment, invoice, goods)
         ]
 
     elif TARGET == (0, 2):
@@ -183,24 +192,24 @@ if TARGET in nodes:
         # Lane order: 0=goods_receipt, 1=invoice_receipt, 2=material,
         #             3=payment, 4=purchase_order, 5=purchase_req, 6=quotation
         positions = [
-            [5, 6, 7, 8],               # goods receipt: 4 commons
-            [6, 7, 8],                   # invoice receipt: 3 commons
-            [0, 1],        # material: 1 common + 1 choice(Delegate/Approve)
-            [8],                           # payment: 1 common
-            [3, 4, 5, 8],                 # purchase_order: 4 commons
-            [0, 1, 2],     # purchase_req: 1 common + 1 choice + 1 common
-            [2, 3, 4],                      # quotation: 3 commons
+            [5, 6, 7, 8],  # goods receipt: 4 commons
+            [6, 7, 8],  # invoice receipt: 3 commons
+            [0, 1],  # material: 1 common + 1 choice(Delegate/Approve)
+            [8],  # payment: 1 common
+            [3, 4, 5, 8],  # purchase_order: 4 commons
+            [0, 1, 2],  # purchase_req: 1 common + 1 choice + 1 common
+            [2, 3, 4],  # quotation: 3 commons
         ]
         interactions = [
-            [0, 0],                # Create Purchase Requisition (purchase_req, material)
-            [6, 6],              # Create Invoice Receipt (invoice_receipt, goods_receipt)
-            [2, 2],                # Create Request for Quotation (quotation, purchase_req)
-            [3, 3],                # Create Purchase Order (quotation, purchase_order)
-            [1, 1],                # Approve Purchase Req (purchase_req, material)
-            [7, 7],              # Perform Two-Way Match (invoice_receipt, goods_receipt)
-            [5, 5],               # Create Goods Receipt (purchase_order@10, goods_receipt@8)
-            [4, 4],                # Approve Purchase Order (quotation, purchase_order)
-            [8, 8, 8, 8],      # Execute Payment (purchase_order, payment, invoice, goods)
+            [0, 0],  # Create Purchase Requisition (purchase_req, material)
+            [6, 6],  # Create Invoice Receipt (invoice_receipt, goods_receipt)
+            [2, 2],  # Create Request for Quotation (quotation, purchase_req)
+            [3, 3],  # Create Purchase Order (quotation, purchase_order)
+            [1, 1],  # Approve Purchase Req (purchase_req, material)
+            [7, 7],  # Perform Two-Way Match (invoice_receipt, goods_receipt)
+            [5, 5],  # Create Goods Receipt (purchase_order@10, goods_receipt@8)
+            [4, 4],  # Approve Purchase Order (quotation, purchase_order)
+            [8, 8, 8, 8],  # Execute Payment (purchase_order, payment, invoice, goods)
         ]
 
     elif TARGET == (3, 9):
@@ -208,125 +217,126 @@ if TARGET in nodes:
         # Lane order: 0=goods_receipt, 1=invoice_receipt, 2=material,
         #             3=payment, 4=purchase_order, 5=purchase_req, 6=quotation
         positions = [
-            [5, 6, 7, 8],               # goods receipt: 4 commons
-            [6, 7, 8],                   # invoice receipt: 3 commons
-            [0, 1],        # material: 1 common + 1 choice(Delegate/Approve)
-            [8],                           # payment: 1 common
-            [3, 4, 5, 8],                 # purchase_order: 4 commons
-            [0, 1, 2],     # purchase_req: 1 common + 1 choice + 1 common
-            [2, 3, 4],                      # quotation: 3 commons
+            [5, 6, 7, 8],  # goods receipt: 4 commons
+            [6, 7, 8],  # invoice receipt: 3 commons
+            [0, 1],  # material: 1 common + 1 choice(Delegate/Approve)
+            [8],  # payment: 1 common
+            [3, 4, 5, 8],  # purchase_order: 4 commons
+            [0, 1, 2],  # purchase_req: 1 common + 1 choice + 1 common
+            [2, 3, 4],  # quotation: 3 commons
         ]
         interactions = [
-            [0, 0],                # Create Purchase Requisition (purchase_req, material)
-            [6, 6],              # Create Invoice Receipt (invoice_receipt, goods_receipt)
-            [2, 2],                # Create Request for Quotation (quotation, purchase_req)
-            [3, 3],                # Create Purchase Order (quotation, purchase_order)
-            [1, 1],                # Approve Purchase Req (purchase_req, material)
-            [7, 7],              # Perform Two-Way Match (invoice_receipt, goods_receipt)
-            [5, 5],               # Create Goods Receipt (purchase_order@10, goods_receipt@8)
-            [4, 4],                # Approve Purchase Order (quotation, purchase_order)
-            [8, 8, 8, 8],      # Execute Payment (purchase_order, payment, invoice, goods)
+            [0, 0],  # Create Purchase Requisition (purchase_req, material)
+            [6, 6],  # Create Invoice Receipt (invoice_receipt, goods_receipt)
+            [2, 2],  # Create Request for Quotation (quotation, purchase_req)
+            [3, 3],  # Create Purchase Order (quotation, purchase_order)
+            [1, 1],  # Approve Purchase Req (purchase_req, material)
+            [7, 7],  # Perform Two-Way Match (invoice_receipt, goods_receipt)
+            [5, 5],  # Create Goods Receipt (purchase_order@10, goods_receipt@8)
+            [4, 4],  # Approve Purchase Order (quotation, purchase_order)
+            [8, 8, 8, 8],  # Execute Payment (purchase_order, payment, invoice, goods)
         ]
 
     elif TARGET == (0,):
         positions = [
-            [5, 6, 7, 8],               # goods receipt: 4 commons
-            [6, 7, 8],                   # invoice receipt: 3 commons
-            [0, 1],        # material: 1 common + 1 choice(Delegate/Approve)
-            [8],                           # payment: 1 common
-            [3, 4, 5, 8],                 # purchase_order: 4 commons
-            [0, 1, 2],     # purchase_req: 1 common + 1 choice + 1 common
-            [2, 3, 4],                      # quotation: 3 commons
+            [5, 6, 7, 8],  # goods receipt: 4 commons
+            [6, 7, 8],  # invoice receipt: 3 commons
+            [0, 1],  # material: 1 common + 1 choice(Delegate/Approve)
+            [8],  # payment: 1 common
+            [3, 4, 5, 8],  # purchase_order: 4 commons
+            [0, 1, 2],  # purchase_req: 1 common + 1 choice + 1 common
+            [2, 3, 4],  # quotation: 3 commons
         ]
         interactions = [
-            [0, 0],                # Create Purchase Requisition (purchase_req, material)
-            [3, 3],                # Create Purchase Order (quotation, purchase_order)
-            [5, 5],               # Create Goods Receipt (purchase_order@10, goods_receipt@8)
-            [1, 1],                # Approve Purchase Req (purchase_req, material)
-            [2, 2],                # Create Request for Quotation (quotation, purchase_req)
-            [4, 4],                # Approve Purchase Order (quotation, purchase_order)
-            [6, 6],              # Create Invoice Receipt (invoice_receipt, goods_receipt)
-            [7, 7],              # Perform Two-Way Match (invoice_receipt, goods_receipt)
-            [8, 8, 8, 8],      # Execute Payment (purchase_order, payment, invoice, goods)
+            [0, 0],  # Create Purchase Requisition (purchase_req, material)
+            [3, 3],  # Create Purchase Order (quotation, purchase_order)
+            [5, 5],  # Create Goods Receipt (purchase_order@10, goods_receipt@8)
+            [1, 1],  # Approve Purchase Req (purchase_req, material)
+            [2, 2],  # Create Request for Quotation (quotation, purchase_req)
+            [4, 4],  # Approve Purchase Order (quotation, purchase_order)
+            [6, 6],  # Create Invoice Receipt (invoice_receipt, goods_receipt)
+            [7, 7],  # Perform Two-Way Match (invoice_receipt, goods_receipt)
+            [8, 8, 8, 8],  # Execute Payment (purchase_order, payment, invoice, goods)
         ]
 
     elif TARGET == (2,):
         positions = [
-            [5, 6, 7, 8],               # goods receipt: 4 commons
-            [6, 7, 8],                   # invoice receipt: 3 commons
-            [0, 1],        # material: 1 common + 1 choice(Delegate/Approve)
-            [8],                           # payment: 1 common
-            [3, 4, 5, 8],                 # purchase_order: 4 commons
-            [0, 1, 2],     # purchase_req: 1 common + 1 choice + 1 common
-            [2, 3, 4],                      # quotation: 3 commons
+            [5, 6, 7, 8],  # goods receipt: 4 commons
+            [6, 7, 8],  # invoice receipt: 3 commons
+            [0, 1],  # material: 1 common + 1 choice(Delegate/Approve)
+            [8],  # payment: 1 common
+            [3, 4, 5, 8],  # purchase_order: 4 commons
+            [0, 1, 2],  # purchase_req: 1 common + 1 choice + 1 common
+            [2, 3, 4],  # quotation: 3 commons
         ]
         interactions = [
-            [0, 0],                # Create Purchase Requisition (purchase_req, material)
-            [0, 0],                 # Material 2 stuff
-            [3, 3],                # Create Purchase Order (quotation, purchase_order)
-            [5, 5],               # Create Goods Receipt (purchase_order@10, goods_receipt@8)
-            [1, 1],                # Approve Purchase Req (purchase_req, material)
+            [0, 0],  # Create Purchase Requisition (purchase_req, material)
+            [0, 0],  # Material 2 stuff
+            [3, 3],  # Create Purchase Order (quotation, purchase_order)
+            [5, 5],  # Create Goods Receipt (purchase_order@10, goods_receipt@8)
+            [1, 1],  # Approve Purchase Req (purchase_req, material)
             [1, 1],
-            [2, 2],                # Create Request for Quotation (quotation, purchase_req)
-            [4, 4],                # Approve Purchase Order (quotation, purchase_order)
-            [6, 6],              # Create Invoice Receipt (invoice_receipt, goods_receipt)
-            [7, 7],              # Perform Two-Way Match (invoice_receipt, goods_receipt)
-            [8, 8, 8, 8],      # Execute Payment (purchase_order, payment, invoice, goods)
+            [2, 2],  # Create Request for Quotation (quotation, purchase_req)
+            [4, 4],  # Approve Purchase Order (quotation, purchase_order)
+            [6, 6],  # Create Invoice Receipt (invoice_receipt, goods_receipt)
+            [7, 7],  # Perform Two-Way Match (invoice_receipt, goods_receipt)
+            [8, 8, 8, 8],  # Execute Payment (purchase_order, payment, invoice, goods)
         ]
 
     elif TARGET == (3,):
         positions = [
-            [5, 6, 7, 8],               # goods receipt: 4 commons
-            [6, 7, 8],                   # invoice receipt: 3 commons
-            [0, 1],        # material: 1 common + 1 choice(Delegate/Approve)
-            [8],                           # payment: 1 common
-            [3, 4, 5, 8],                 # purchase_order: 4 commons
-            [0, 1, 2],     # purchase_req: 1 common + 1 choice + 1 common
-            [2, 3, 4],                      # quotation: 3 commons
+            [5, 6, 7, 8],  # goods receipt: 4 commons
+            [6, 7, 8],  # invoice receipt: 3 commons
+            [0, 1],  # material: 1 common + 1 choice(Delegate/Approve)
+            [8],  # payment: 1 common
+            [3, 4, 5, 8],  # purchase_order: 4 commons
+            [0, 1, 2],  # purchase_req: 1 common + 1 choice + 1 common
+            [2, 3, 4],  # quotation: 3 commons
         ]
         interactions = [
-            [0, 0],                # Create Purchase Requisition (purchase_req, material)
-            [3, 3],                # Create Purchase Order (quotation, purchase_order)
-            [5, 5],               # Create Goods Receipt (purchase_order@10, goods_receipt@8)
-            [1, 1],                # Approve Purchase Req (purchase_req, material)
-            [2, 2],                # Create Request for Quotation (quotation, purchase_req)
-            [4, 4],                # Approve Purchase Order (quotation, purchase_order)
-            [6, 6],              # Create Invoice Receipt (invoice_receipt, goods_receipt)
-            [7, 7],              # Perform Two-Way Match (invoice_receipt, goods_receipt)
-            [8, 8, 8, 8],      # Execute Payment (purchase_order, payment, invoice, goods)
+            [0, 0],  # Create Purchase Requisition (purchase_req, material)
+            [3, 3],  # Create Purchase Order (quotation, purchase_order)
+            [5, 5],  # Create Goods Receipt (purchase_order@10, goods_receipt@8)
+            [1, 1],  # Approve Purchase Req (purchase_req, material)
+            [2, 2],  # Create Request for Quotation (quotation, purchase_req)
+            [4, 4],  # Approve Purchase Order (quotation, purchase_order)
+            [6, 6],  # Create Invoice Receipt (invoice_receipt, goods_receipt)
+            [7, 7],  # Perform Two-Way Match (invoice_receipt, goods_receipt)
+            [8, 8, 8, 8],  # Execute Payment (purchase_order, payment, invoice, goods)
         ]
 
     elif TARGET == (9,):
         positions = [
-            [5, 6, 7, 8],               # goods receipt: 4 commons
-            [6, 7, 8],                   # invoice receipt: 3 commons
-            [0, 1],        # material: 1 common + 1 choice(Delegate/Approve)
-            [8],                           # payment: 1 common
-            [3, 4, 5, 8],                 # purchase_order: 4 commons
-            [0, 1, 2],     # purchase_req: 1 common + 1 choice + 1 common
-            [2, 3, 4],                      # quotation: 3 commons
+            [5, 6, 7, 8],  # goods receipt: 4 commons
+            [6, 7, 8],  # invoice receipt: 3 commons
+            [0, 1],  # material: 1 common + 1 choice(Delegate/Approve)
+            [8],  # payment: 1 common
+            [3, 4, 5, 8],  # purchase_order: 4 commons
+            [0, 1, 2],  # purchase_req: 1 common + 1 choice + 1 common
+            [2, 3, 4],  # quotation: 3 commons
         ]
         interactions = [
-            [0, 0],                # Create Purchase Requisition (purchase_req, material)
+            [0, 0],  # Create Purchase Requisition (purchase_req, material)
             [0, 0],
-            [3, 3],                # Create Purchase Order (quotation, purchase_order)
-            [5, 5],                # Create Purchase Order (quotation, purchase_order)
-            [2, 2],               # Create Goods Receipt (purchase_order@10, goods_receipt@8)
-            [1, 1],                # Approve Purchase Req (purchase_req, material)
-            [2, 2],                # Create Request for Quotation (quotation, purchase_req)
-            [4, 4],                # Approve Purchase Order (quotation, purchase_order)
-            [6, 6],              # Create Invoice Receipt (invoice_receipt, goods_receipt)
-            [7, 7],              # Perform Two-Way Match (invoice_receipt, goods_receipt)
-            [8, 8, 8, 8],      # Execute Payment (purchase_order, payment, invoice, goods)
+            [3, 3],  # Create Purchase Order (quotation, purchase_order)
+            [5, 5],  # Create Purchase Order (quotation, purchase_order)
+            [2, 2],  # Create Goods Receipt (purchase_order@10, goods_receipt@8)
+            [1, 1],  # Approve Purchase Req (purchase_req, material)
+            [2, 2],  # Create Request for Quotation (quotation, purchase_req)
+            [4, 4],  # Approve Purchase Order (quotation, purchase_order)
+            [6, 6],  # Create Invoice Receipt (invoice_receipt, goods_receipt)
+            [7, 7],  # Perform Two-Way Match (invoice_receipt, goods_receipt)
+            [8, 8, 8, 8],  # Execute Payment (purchase_order, payment, invoice, goods)
         ]
-
 
     sv = manual_alignment(sv, positions, interactions)
 
     print("Saved:", render(sv))
 else:
-    print(f"\nTarget {TARGET} not produced by the hierarchy. "
-          f"Closest nodes containing the same indices:")
+    print(
+        f"\nTarget {TARGET} not produced by the hierarchy. "
+        f"Closest nodes containing the same indices:"
+    )
     tset = set(TARGET)
     for nid in sorted(nodes, key=lambda t: (len(t), t)):
         if tset & set(nid):

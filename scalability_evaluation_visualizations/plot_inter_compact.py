@@ -37,24 +37,33 @@ x = np.array(levels)
 colors = {"mapping": "#4878A8", "clustering": "#E8913A", "summarization": "#5FAD56"}
 
 bars1 = ax.bar(
-    x, mean_mapping, bar_width,
+    x,
+    mean_mapping,
+    bar_width,
     label="Distance Calculation",
     color=colors["mapping"],
-    edgecolor="white", linewidth=0.4,
+    edgecolor="white",
+    linewidth=0.4,
 )
 bars2 = ax.bar(
-    x, mean_clustering, bar_width,
+    x,
+    mean_clustering,
+    bar_width,
     bottom=mean_mapping,
     label="Inter-Variant Matching",
     color=colors["clustering"],
-    edgecolor="white", linewidth=0.4,
+    edgecolor="white",
+    linewidth=0.4,
 )
 bars3 = ax.bar(
-    x, mean_summarization, bar_width,
+    x,
+    mean_summarization,
+    bar_width,
     bottom=mean_mapping + mean_clustering,
     label="Inter-Variant Summarization",
     color=colors["summarization"],
-    edgecolor="white", linewidth=0.4,
+    edgecolor="white",
+    linewidth=0.4,
 )
 
 # ── Axes ────────────────────────────────────────────────────────────────────
@@ -83,7 +92,11 @@ ax.legend(
 )
 
 fig.tight_layout(pad=0.6)
-fig.savefig("inter_variant_scalability_memo_compare_long.pdf", dpi=300, bbox_inches="tight")
-fig.savefig("inter_variant_scalability_memo_compare_long.png", dpi=300, bbox_inches="tight")
+fig.savefig(
+    "inter_variant_scalability_memo_compare_long.pdf", dpi=300, bbox_inches="tight"
+)
+fig.savefig(
+    "inter_variant_scalability_memo_compare_long.png", dpi=300, bbox_inches="tight"
+)
 print("Saved: inter_variant_scalability.pdf / .png")
 plt.close()

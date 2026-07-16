@@ -18,16 +18,17 @@ def maximize_window(manager):
     non-maximized window is still shown.
     """
     for attempt in (
-        lambda: manager.window.showMaximized(),       # Qt5Agg / QtAgg
-        lambda: manager.window.state("zoomed"),        # TkAgg (Windows/Linux)
+        lambda: manager.window.showMaximized(),  # Qt5Agg / QtAgg
+        lambda: manager.window.state("zoomed"),  # TkAgg (Windows/Linux)
         lambda: manager.window.wm_attributes("-zoomed", True),  # TkAgg (X11)
-        lambda: manager.full_screen_toggle(),          # generic fallback
+        lambda: manager.full_screen_toggle(),  # generic fallback
     ):
         try:
             attempt()
             return
         except Exception:
             continue
+
 
 DEFAULT_CHEVRON_LENGTH = 30.0
 DEFAULT_CHEVRON_HEIGHT = 10
