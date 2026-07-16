@@ -4,11 +4,13 @@ from ocpa.visualization.log.variants import factory as variants_visualization_fa
 from src.summarization import (
     summarization_selection as SS,
     inter_variant_summarization as IEVS,
+    intra_variant_summarization as IAVS,
 )
 from src.generation import (
     inter_variant_generation as IEVG,
     intra_variant_generation as IAVG,
 )
+from src.model import input_extraction_definition as IED
 
 from enum import Enum
 import time
@@ -27,7 +29,7 @@ class Setting(Enum):
     ALL_SINGLE_INTRA = 2
 
 
-CURRENT_SETTING = Setting.ALL_SINGLE_INTRA
+CURRENT_SETTING = None
 
 
 # Experiment 1: Various Intra-Variant Summarizations
@@ -50,35 +52,34 @@ if CURRENT_SETTING == Setting.ALL_SINGLE_INTRA:
     )
     time_after_hitting = time.perf_counter()
     print(time_after_hitting - time_before_hitting)
-    # Store and print results and statistics on the input
-    # data = []
-    # for i in range(len(times)):
-    # print("Writing data for variant: " + str(i))
-    # number_events = len(variant_layouting[ocel.variants[i]][0])
-    # number_application = len([value for value in list(variant_layouting[ocel.variants[i]][1].values()) if value[0] == 'application'])
-    # number_offer = len([value for value in list(variant_layouting[ocel.variants[i]][1].values()) if value[0] == 'offer'])
-    # extracted_variant = IED.extract_lanes(variant_layouting[ocel.variants[i]], 0)
-    # candidates = IAVS.get_candidates(extracted_variant.lanes, extracted_variant.interaction_points)
-    # maximal_merging_size = max(len(l) for l in candidates)
-    # largest_interaction_point = max([len(interaction_point.interaction_lanes) for interaction_point in list(extracted_variant.interaction_points)])
-    # if(largest_interaction_point <= 6):
-    # extracted_summarizations = IAVS.within_variant_summarization(extracted_variant, False)
-    # data.append([i, times[i], number_events, number_application, number_offer, maximal_merging_size, len(extracted_summarizations),largest_interaction_point])
-    # else:
-    # data.append([i, times[i], number_events, number_application, number_offer, maximal_merging_size, 0,largest_interaction_point])
+    # Store data and print results
+    data = []
+    for i in range(len(times)):
+        print("Writing data for variant: " + str(i))
+        number_events = len(variant_layouting[ocel.variants[i]][0])
+        number_application = len([value for value in list(variant_layouting[ocel.variants[i]][1].values()) if value[0] == 'application'])
+        number_offer = len([value for value in list(variant_layouting[ocel.variants[i]][1].values()) if value[0] == 'offer'])
+        extracted_variant = IED.extract_lanes(variant_layouting[ocel.variants[i]], 0)
+        candidates = IAVS.get_candidates(extracted_variant.lanes, extracted_variant.interaction_points)
+        maximal_merging_size = max(len(l) for l in candidates)
+        largest_interaction_point = max([len(interaction_point.interaction_lanes) for interaction_point in list(extracted_variant.interaction_points)])
+        if(largest_interaction_point <= 6):
+            extracted_summarizations = IAVS.within_variant_summarization(extracted_variant, False)
+            data.append([i, times[i], number_events, number_application, number_offer, maximal_merging_size, len(extracted_summarizations), largest_interaction_point])
+        else:
+            data.append([i, times[i], number_events, number_application, number_offer, maximal_merging_size, 0, largest_interaction_point])
 
-    # print("Total time for the Intra-Variant-Summarizations: " + str(time_after_intra - time_before_intra))
+    print("Total time for the Intra-Variant-Summarizations: " + str(time_after_intra - time_before_intra))
 
-    # Write results into files
-    # header = ['Variant', 'Total Time', 'Number of Events', 'Number of Application', 'Number of Offer', 'Size of Maximal Merging Candidate', 'Number of Summarizations', 'Largest Interaction Point']
+    header = ['Variant', 'Total Time', 'Number of Events', 'Number of Application', 'Number of Offer', 'Size of Maximal Merging Candidate', 'Number of Summarizations', 'Largest Interaction Point']
 
-    # with open('performance_results/P2P_Intra_Statistics.csv', 'w', encoding='UTF8', newline='') as f:
-    # writer = csv.writer(f)
-    # writer.writerow(header)
-    # writer.writerows(data)
+    with open('./performance_results/P2P_Intra_Statistics_memo.csv', 'w', encoding='UTF8', newline='') as f:
+        writer = csv.writer(f)
+        writer.writerow(header)
+        writer.writerows(data)
 
     with open(
-            "./performance_results/P2P_HittingSet.csv", "w", encoding="UTF8", newline=""
+            "./performance_results/P2P_HittingSet_memo.csv", "w", encoding="UTF8", newline=""
     ) as f:
         writer = csv.writer(f)
         writer.writerow(["Total Time Hitting Set"])
@@ -425,7 +426,7 @@ elif CURRENT_SETTING == Setting.ALL_SINGLE_INTER:
     ]
 
     with open(
-        "performance_results/P2P_Random_10_Inter_Statistics_Nested_E_5.csv",
+        "performance_results/P2P_Random_10_Inter_Statistics_Nested_E_5_memo.csv",
         "w",
         encoding="UTF8",
         newline="",
@@ -435,7 +436,7 @@ elif CURRENT_SETTING == Setting.ALL_SINGLE_INTER:
         writer.writerows(data_nested)
 
     with open(
-        "performance_results/P2P_Random_10_Inter_Statistics_NNested_E_5.csv",
+        "performance_results/P2P_Random_10_Inter_Statistics_NNested_E_5_memo.csv",
         "w",
         encoding="UTF8",
         newline="",
@@ -521,7 +522,7 @@ else:
         ]
 
         with open(
-            "performance_results/P2P_Random_" + str(size) + "_hierarchy_f.csv",
+            "performance_results/P2P_Random_" + str(size) + "_hierarchy_f_non_memo.csv",
             "w",
             encoding="UTF8",
             newline="",
