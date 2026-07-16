@@ -18,7 +18,8 @@ then reconstructed once from the (already maintained) unique-summarizations dict
 after the main loop, in identical order.
 """
 
-USE_MEMOIZED_LCS = True
-USE_MEMOIZED_LEVENSHTEIN = True
-USE_FAST_DETERMINE_SUBSETS = True
-USE_FAST_UNIQUE_SUMMARIZATION_SET = True
+USE_MEMOIZED_LCS = False
+USE_MEMOIZED_LEVENSHTEIN = False
+# disregarded
+USE_FAST_DETERMINE_SUBSETS = False
+USE_FAST_UNIQUE_SUMMARIZATION_SET = False
