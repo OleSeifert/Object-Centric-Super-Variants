@@ -91,7 +91,7 @@ def get_unique_summarizations_from_process(
     if get_time:
         times = []
 
-    for i in tqdm(range(10)):
+    for i in tqdm(range(len(process.variants))):
         print(" \n" + "Summarizing variant " + str(i) + " of the process...")
         if get_time:
             time_before_intra = time.perf_counter()

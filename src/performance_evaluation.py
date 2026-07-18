@@ -29,7 +29,7 @@ class Setting(Enum):
     ALL_SINGLE_INTRA = 2
 
 
-CURRENT_SETTING = None
+CURRENT_SETTING = Setting.ALL_SINGLE_INTRA
 
 
 # Experiment 1: Various Intra-Variant Summarizations
@@ -129,7 +129,7 @@ if CURRENT_SETTING == Setting.ALL_SINGLE_INTRA:
     ]
 
     with open(
-        "./performance_results/P2P_Intra_Statistics_memo.csv",
+        "./performance_results/P2P_Intra_Statistics_NON_memo_final.csv",
         "w",
         encoding="UTF8",
         newline="",
@@ -139,7 +139,7 @@ if CURRENT_SETTING == Setting.ALL_SINGLE_INTRA:
         writer.writerows(data)
 
     with open(
-        "./performance_results/P2P_HittingSet_memo.csv",
+        "./performance_results/P2P_HittingSet_NON_memo_final.csv",
         "w",
         encoding="UTF8",
         newline="",

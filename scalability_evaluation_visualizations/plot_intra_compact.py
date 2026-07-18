@@ -11,7 +11,7 @@ import matplotlib.patches as mpatches
 import numpy as np
 
 # ── Load data ───────────────────────────────────────────────────────────────
-with open("performance_results/P2P_Intra_Statistics_memo.csv") as f:
+with open("performance_results/P2P_Intra_Statistics_NON_memo_final.csv") as f:
     rows = list(csv.DictReader(f))
 
 valid = [r for r in rows if int(r["Number of Summarizations"]) > 0]
@@ -116,7 +116,7 @@ ax.legend(
 )
 
 fig.tight_layout(pad=0.6)
-fig.savefig("intra_variant_scalability.pdf", dpi=300, bbox_inches="tight")
-fig.savefig("intra_variant_scalability.png", dpi=300, bbox_inches="tight")
+fig.savefig("intra_variant_scalability_NON_memo_final.pdf", dpi=300, bbox_inches="tight")
+# fig.savefig("intra_variant_scalability.png", dpi=300, bbox_inches="tight")
 print("Saved: intra_variant_scalability.pdf / .png")
 plt.close()
